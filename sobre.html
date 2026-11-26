@@ -1,0 +1,266 @@
+
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>Sobre | BiblioTech</title>
+
+    <link
+        rel="stylesheet"
+        href="site.css"
+    >
+
+    <script
+        src="app.js"
+        defer
+    ></script>
+
+
+    <!-- Proteção de navegação do Acervo -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-config.js"></script>
+    <script src="auth.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Aplica o modo escuro antes de renderizar o conteúdo da página. -->
+    <script>
+        try {
+            if (localStorage.getItem('bibliotech-dark') === 'true') {
+                document.body.classList.add('dark');
+            }
+        } catch (error) {
+            console.warn('Não foi possível carregar a preferência de tema.', error);
+        }
+    </script>
+
+    <header class="site-header">
+
+        <a
+            class="brand"
+            href="inicio.html"
+        >
+
+            <img
+                src="img/logo_HD.png"
+                alt="BiblioTech"
+            >
+
+            <span>BiblioTech</span>
+
+        </a>
+
+        <nav
+            class="primary-nav"
+            aria-label="Navegação principal"
+        >
+
+            <a href="inicio.html">
+                Início
+            </a>
+
+            <a href="livros.html">
+                Acervo
+            </a>
+
+            <a href="favoritos.html">
+                Favoritos
+            </a>
+
+            <a href="perfil.html">
+                Perfil
+            </a>
+
+            <a
+                class="active"
+                href="sobre.html"
+            >
+                Sobre
+            </a>
+
+            <a href="suporte.html">
+                Ajuda
+            </a>
+
+        </nav>
+
+        <div class="header-actions">
+
+            <a href="login.html">
+                Entrar
+            </a>
+
+            <a
+                class="button button-small"
+                href="cadastro.html"
+            >
+                Criar conta
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="page-shell page two-column">
+
+        <article class="text-content">
+
+            <p class="eyebrow">
+                SOBRE A BIBLIOTECH
+            </p>
+
+            <h1>
+                Conhecimento acessível muda trajetórias.
+            </h1>
+
+            <p>
+                A BiblioTech é uma biblioteca digital criada para
+                aproximar estudantes da leitura e tornar o acesso
+                ao conhecimento mais simples, organizado e agradável.
+            </p>
+
+            <p>
+                Nossa proposta é transformar a busca por livros em
+                uma experiência prática, permitindo que cada estudante
+                encontre novas histórias, descubra diferentes gêneros
+                e construa sua própria coleção de favoritos.
+            </p>
+
+
+            <h2>
+                O que é a BiblioTech?
+            </h2>
+
+            <p>
+                A BiblioTech reúne livros, mangás e quadrinhos em um
+                ambiente digital pensado especialmente para facilitar
+                a navegação e a descoberta de novas leituras.
+            </p>
+
+            <p>
+                A plataforma foi desenvolvida com foco em simplicidade,
+                organização e acessibilidade, criando uma experiência
+                que pode ser utilizada tanto para estudos quanto para
+                momentos de leitura e entretenimento.
+            </p>
+
+
+            <h2>
+                Como funciona?
+            </h2>
+
+            <p>
+                No acervo, você pode navegar pelos títulos disponíveis,
+                pesquisar obras e explorar diferentes gêneros. Também é
+                possível adicionar seus livros preferidos à lista de
+                favoritos para encontrá-los com mais facilidade depois.
+            </p>
+
+
+            <h2>
+                Nosso objetivo
+            </h2>
+
+            <p>
+                Mais do que organizar livros, a BiblioTech busca
+                incentivar o hábito da leitura e aproximar a tecnologia
+                da educação.
+            </p>
+
+            <p>
+                Acreditamos que ter acesso ao conhecimento de forma
+                simples pode despertar curiosidade, ampliar perspectivas
+                e contribuir para a formação de cada estudante.
+            </p>
+
+        </article>
+
+
+        <aside class="feature-card">
+
+            <span aria-hidden="true">
+                ✦
+            </span>
+
+            <h3>
+                Feita para aprender
+            </h3>
+
+            <p>
+                Uma experiência digital criada para tornar a leitura
+                mais acessível, organizada e presente no dia a dia
+                dos estudantes.
+            </p>
+
+
+            <div>
+
+                <strong>
+                    ACESSO
+                </strong>
+
+                <p>
+                    Encontre diferentes histórias em um único lugar.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    ORGANIZAÇÃO
+                </strong>
+
+                <p>
+                    Pesquise, explore gêneros e organize seus favoritos.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    EDUCAÇÃO
+                </strong>
+
+                <p>
+                    Tecnologia e leitura trabalhando juntas.
+                </p>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <span>
+            © 2026 BiblioTech
+        </span>
+
+        <span>
+            Conhecimento que aproxima.
+        </span>
+
+    </footer>
+
+
+    <script src="presenca.js" defer></script>
+
+</body>
+
+</html>

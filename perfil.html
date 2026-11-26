@@ -1,0 +1,431 @@
+
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Perfil | BiblioTech</title>
+
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="perfil.css">
+
+    <!-- Configurações e autenticação -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-config.js"></script>
+
+    <script src="app.js" defer></script>
+    <script src="auth.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Preferência de tema -->
+    <script>
+        try {
+            if (localStorage.getItem('bibliotech-dark') === 'true') {
+                document.body.classList.add('dark');
+            }
+        } catch (error) {
+            console.warn('Erro ao carregar tema:', error);
+        }
+    </script>
+
+    <header class="site-header">
+
+        <a class="brand" href="inicio.html">
+            <img src="img/logo_HD.png" alt="BiblioTech">
+            <span>BiblioTech</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Navegação principal">
+            <a href="inicio.html">Início</a>
+            <a href="livros.html">Acervo</a>
+            <a href="favoritos.html">Favoritos</a>
+            <a href="perfil.html">Perfil</a>
+            <a href="sobre.html">Sobre</a>
+            <a href="suporte.html">Ajuda</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="login.html">Entrar</a>
+
+            <a class="button button-small" href="cadastro.html">
+                Criar conta
+            </a>
+        </div>
+
+    </header>
+
+    <main class="page-shell page profile-page">
+
+        <!-- CABEÇALHO DO PERFIL -->
+        <section class="profile-header">
+
+            <div class="profile-avatar">
+                <span>BT</span>
+            </div>
+
+            <div class="profile-header-content">
+
+                <p class="eyebrow">SUA CONTA</p>
+
+                <h1 id="profile-display-name">
+                    Carregando seu perfil...
+                </h1>
+
+                <p class="profile-account-type" id="profile-role">
+                    Carregando tipo de conta...
+                </p>
+
+                <p>
+                    Gerencie suas informações pessoais
+                    e personalize sua experiência no BiblioTech.
+                </p>
+
+            </div>
+
+            <div class="profile-status">
+                <span class="profile-status-dot"></span>
+                <span id="profile-account-status">
+                    Verificando conta...
+                </span>
+            </div>
+
+        </section>
+
+        <!-- CONTEÚDO -->
+        <div class="profile-content">
+
+            <!-- INFORMAÇÕES PESSOAIS -->
+            <section class="profile-card profile-main-card">
+
+                <div class="profile-card-header">
+
+                    <div class="profile-card-icon">👤</div>
+
+                    <div>
+                        <h2>Informações pessoais</h2>
+                        <p>Informações cadastradas na sua conta.</p>
+                    </div>
+
+                </div>
+
+                <form class="profile-form" id="profile-form">
+
+                    <div class="profile-field">
+                        <label for="profile-name">Nome completo</label>
+
+                        <input
+                            id="profile-name"
+                            type="text"
+                            autocomplete="name"
+                            readonly
+                            placeholder="Carregando..."
+                        >
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="profile-email">E-mail</label>
+
+                        <input
+                            id="profile-email"
+                            type="email"
+                            autocomplete="email"
+                            readonly
+                            placeholder="Carregando..."
+                        >
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="profile-ra">
+                            Registro Acadêmico (RA)
+                        </label>
+
+                        <input
+                            id="profile-ra"
+                            type="text"
+                            readonly
+                            placeholder="Carregando..."
+                        >
+                    </div>
+
+                    <p
+                        id="profile-load-message"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        Carregando informações da conta...
+                    </p>
+
+                    <div class="profile-form-footer">
+
+                        <a
+                            class="profile-settings-link"
+                            href="configura.html"
+                        >
+                            ⚙ Preferências de leitura
+                        </a>
+
+                        <span class="profile-readonly-note">
+                            Dados exibidos conforme seu cadastro.
+                        </span>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- RESUMO DA CONTA -->
+            <aside class="profile-card profile-summary">
+
+                <div class="profile-card-header">
+
+                    <div class="profile-card-icon">📚</div>
+
+                    <div>
+                        <h2>Minha conta</h2>
+                        <p>Visão geral do seu perfil.</p>
+                    </div>
+
+                </div>
+
+                <div class="profile-summary-list">
+
+                    <div class="profile-summary-item">
+
+                        <div class="profile-summary-icon">📖</div>
+
+                        <div>
+                            <strong>Biblioteca digital</strong>
+                            <span>Acesso ao acervo</span>
+                        </div>
+
+                    </div>
+
+                    <div class="profile-summary-item">
+
+                        <div class="profile-summary-icon">♥</div>
+
+                        <div>
+                            <strong>Favoritos</strong>
+                            <span>Seus livros salvos</span>
+                        </div>
+
+                    </div>
+
+                    <div class="profile-summary-item">
+
+                        <div class="profile-summary-icon">⚙</div>
+
+                        <div>
+                            <strong>Preferências</strong>
+                            <span>Personalização do site</span>
+                        </div>
+
+                    </div>
+
+                    <div class="profile-summary-item">
+
+                        <div class="profile-summary-icon">▣</div>
+
+                        <div>
+                            <strong>Data de cadastro</strong>
+                            <span id="profile-created">
+                                Carregando...
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <a class="profile-preferences" href="configura.html">
+
+                    <span>Personalizar experiência</span>
+
+                    <span aria-hidden="true">→</span>
+
+                </a>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <span>© 2026 BiblioTech</span>
+
+        <span>Seu perfil, do seu jeito.</span>
+
+    </footer>
+
+    <script src="presenca.js" defer></script>
+
+    <!-- CARREGAMENTO DOS DADOS REAIS DO USUÁRIO -->
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+
+            const mensagem = document.getElementById(
+                'profile-load-message'
+            );
+
+            function mostrarErro(texto) {
+                if (mensagem) {
+                    mensagem.textContent = texto;
+                }
+            }
+
+            function preencher(id, valor) {
+                const elemento = document.getElementById(id);
+
+                if (!elemento) return;
+
+                const texto = valor === null ||
+                    valor === undefined ||
+                    valor === ''
+                    ? 'Não informado'
+                    : String(valor);
+
+                if ('value' in elemento) {
+                    elemento.value = texto;
+                } else {
+                    elemento.textContent = texto;
+                }
+            }
+
+            try {
+
+                // Utiliza a conexão já configurada na Bibliotech.
+                const config = window.BIBLIOTECH_CONFIG;
+
+                if (!config || !config.supabaseUrl || !config.supabasePublishableKey) {
+                    throw new Error('Configurações do Supabase não encontradas.');
+                }
+
+                if (!window.supabase) {
+                    throw new Error('Biblioteca do Supabase não foi carregada.');
+                }
+
+                const cliente =
+                    window.supabaseClient ||
+                    window.supabase.createClient(
+                        config.supabaseUrl,
+                        config.supabasePublishableKey
+                    );
+
+                // Verifica a sessão atual.
+                const {
+                    data: sessaoData,
+                    error: sessaoErro
+                } = await cliente.auth.getSession();
+
+                if (sessaoErro) {
+                    throw sessaoErro;
+                }
+
+                if (!sessaoData.session) {
+                    location.replace('login.html');
+                    return;
+                }
+
+                const usuarioAuth = sessaoData.session.user;
+
+                // Busca somente o cadastro do usuário conectado.
+                const {
+                    data: usuario,
+                    error
+                } = await cliente
+                    .from('usuarios')
+                    .select(`
+                        id,
+                        nome,
+                        email,
+                        id_ra,
+                        perfil,
+                        status,
+                        criado_em
+                    `)
+                    .eq('auth_user_id', usuarioAuth.id)
+                    .maybeSingle();
+
+                if (error) {
+                    throw error;
+                }
+
+                if (!usuario) {
+                    throw new Error(
+                        'Não encontramos seu cadastro na tabela usuarios.'
+                    );
+                }
+
+                // Preenche os campos pessoais.
+                preencher('profile-name', usuario.nome);
+                preencher('profile-email', usuarioAuth.email || usuario.email);
+                preencher('profile-ra', usuario.id_ra);
+
+                // Atualiza o cabeçalho.
+                preencher(
+                    'profile-display-name',
+                    usuario.nome
+                );
+
+                preencher(
+                    'profile-role',
+                    usuario.perfil
+                );
+
+                preencher(
+                    'profile-account-status',
+                    usuario.status
+                );
+
+                // Formata a data de cadastro.
+                let dataCadastro = 'Não informado';
+
+                if (usuario.criado_em) {
+                    const data = new Date(usuario.criado_em);
+
+                    if (!Number.isNaN(data.getTime())) {
+                        dataCadastro = data.toLocaleDateString('pt-BR');
+                    }
+                }
+
+                preencher(
+                    'profile-created',
+                    dataCadastro
+                );
+
+                // Informa que os dados foram carregados.
+                mostrarErro(
+                    'Informações carregadas com sucesso.'
+                );
+
+                console.log(
+                    'Perfil do usuário carregado:',
+                    usuario
+                );
+
+            } catch (erro) {
+
+                console.error(
+                    'Erro ao carregar perfil:',
+                    erro
+                );
+
+                mostrarErro(
+                    'Não foi possível carregar seu perfil: ' +
+                    (erro.message || 'Erro desconhecido.')
+                );
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+BIBLIOTECH — PAINEL DE MONITORAMENTO
+
+O QUE ESTA ALTERAÇÃO FAZ
+- Substitui a tabela de demonstração de admi-usuarios.html por dados reais consultados no Supabase.
+- Registra a página/atividade do usuário autenticado.
+- Ao abrir o leitor PDF, registra o título do livro e cria/atualiza o histórico inicial na página 1.
+- Considera online quem enviou presença nos últimos 2 minutos.
+- O painel administrativo só consulta os dados por uma função que verifica public.is_admin().
+- O painel não atualiza automaticamente: use o botão Atualizar painel.
+
+INSTALAÇÃO
+1. Faça uma cópia de segurança do projeto atual.
+2. No Supabase SQL Editor, execute o arquivo monitoramento.sql inteiro.
+3. Copie os arquivos presenca.js e admin-monitoramento.js para a pasta raiz do site.
+4. Substitua admi-usuarios.html e admi-usuarios.css pelos arquivos deste pacote.
+5. Substitua app.js pelo app.js deste pacote (a alteração funcional é pequena: registra abertura/fechamento do leitor).
+6. Nos arquivos inicio.html, livros.html, card2.html, favoritos.html, perfil.html, configura.html, suporte.html e sobre.html, use as versões deste pacote. Elas carregam Supabase + auth-config.js + presenca.js para registrar presença.
+7. Publique/atualize o site e teste com duas contas: uma conta comum e uma conta administradora ativa.
+
+SEGURANÇA
+- Não coloque a chave service_role no frontend.
+- O pacote usa a chave publishable/anon já presente em auth-config.js.
+- A função painel_admin_monitoramento() verifica public.is_admin() no servidor.
+- A função registrar_presenca() só atualiza o perfil associado a auth.uid().
+
+LIMITAÇÃO ATUAL SOBRE A PÁGINA DO PDF
+O leitor atual usa um iframe com o visualizador PDF nativo do navegador. O navegador não expõe de forma confiável a página interna desse visualizador ao JavaScript do site. Por isso, esta primeira etapa registra a página inicial (1) e mantém a última página já salva em historico_leitura. Para atualizar o número exato enquanto a pessoa avança no PDF, será necessário trocar o iframe pelo PDF.js e salvar os eventos de mudança de página.
+
+OBSERVAÇÃO
+O online é uma estimativa baseada no último heartbeat (45 segundos) e expira após 2 minutos sem atualização. O painel não faz polling/atualização automática.

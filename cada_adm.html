@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cadastro administrativo | BiblioTech</title><link rel="stylesheet" href="site.css"><script src="app.js" defer></script>
+    <!-- Proteção de navegação do Acervo -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-config.js"></script>
+    <script src="auth.js" defer></script>
+</head><body>
+
+    <!-- Aplica o modo escuro antes de renderizar o conteúdo da página. -->
+    <script>
+        try {
+            if (localStorage.getItem('bibliotech-dark') === 'true') {
+                document.body.classList.add('dark');
+            }
+        } catch (error) {
+            console.warn('Não foi possível carregar a preferência de tema.', error);
+        }
+    </script><header class="site-header"><a class="brand" href="inicio.html"><img src="img/96819.png" alt=""><span>BiblioTech</span></a><nav class="primary-nav" aria-label="Navegação principal"><a href="inicio.html">Início</a><a href="livros.html">Acervo</a><a href="favoritos.html">Favoritos</a><a href="sobre.html">Sobre</a><a href="suporte.html">Ajuda</a></nav><div class="header-actions"><a href="login.html">Entrar</a></div></header><main class="page-shell page"><div class="page-intro"><p class="eyebrow">Administração</p><h1>Novo administrador</h1><p>Formulário de interface; a validação de permissões deve ser feita exclusivamente no servidor quando houver backend.</p></div><form class="form-layout" data-static-form data-reset="true" data-message="Cadastro administrativo simulado. Nenhuma permissão foi criada."><label>Nome<input required placeholder="Nome completo"></label><label>E-mail institucional<input required type="email" placeholder="nome@escola.edu.br"></label><label>Senha<input required type="password" minlength="8" placeholder="Mínimo de 8 caracteres"></label><button class="button">Cadastrar administrador</button></form></main><footer class="site-footer"><span>© 2026 BiblioTech</span><span>Gestão responsável.</span></footer></body></html>

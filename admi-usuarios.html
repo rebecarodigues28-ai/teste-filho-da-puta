@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitoramento | BiblioTech</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="admi-usuarios.css">
+  <script>
+    // Recupera a preferência de tema antes de exibir o painel.
+    try { if (localStorage.getItem('bibliotech-dark') === 'true') document.documentElement.classList.add('dark-pending'); }
+    catch (error) { console.warn('Não foi possível recuperar o tema salvo.'); }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-config.js"></script>
+  <script src="presenca.js" defer></script>
+  <script src="admin-monitoramento.js" defer></script>
+  <script src="admin-tokens.js" defer></script>
+
+    <!-- Proteção de navegação do Acervo -->
+    <script src="auth.js" defer></script>
+</head>
+<body>
+  <script>
+    try { document.body.classList.toggle('dark', localStorage.getItem('bibliotech-dark') === 'true'); }
+    catch (error) { console.warn('Não foi possível aplicar o tema salvo.'); }
+  </script>
+  <header class="site-header">
+    <a class="brand" href="inicio.html"><img src="img/96819.png" alt="BiblioTech"><span>BiblioTech</span></a>
+    <nav class="primary-nav" aria-label="Navegação principal">
+      <a href="inicio.html">Início</a><a href="livros.html">Acervo</a><a href="favoritos.html">Favoritos</a> <a href="perfil.html">Perfil</a> <a href="sobre.html">Sobre</a><a href="suporte.html">Ajuda</a><a href="configura.html" class="admin-settings-link">Configurações</a>
+    </nav>
+    <div class="header-actions"><a href="configura.html" class="admin-settings-shortcut">Configurações</a><a href="login.html">Sair</a></div>
+  </header>
+
+  <main class="page-shell page admin-users-page">
+    <section class="admin-users-header">
+      <div>
+        <p class="eyebrow">PAINEL ADMINISTRATIVO</p>
+        <h1>Monitoramento de usuários</h1>
+        <p>Acompanhe quem está online e a atividade registrada no Bibliotech. Este painel é somente para consulta.</p>
+      </div>
+      <div class="admin-users-badge"><span aria-hidden="true">◉</span><div><strong>Monitoramento</strong><small>Atualização manual</small></div></div>
+    </section>
+
+    <div id="admin-monitor-status" class="monitor-status" role="status" aria-live="polite">Validando acesso administrativo…</div>
+
+    <section id="admin-monitor-content" hidden>
+      <section class="admin-users-stats" aria-label="Resumo do monitoramento">
+        <article class="admin-users-stat"><div class="admin-users-stat-icon">#</div><div><span>Usuários cadastrados</span><strong id="stat-total">—</strong></div></article>
+        <article class="admin-users-stat"><div class="admin-users-stat-icon">●</div><div><span>Online agora</span><strong id="stat-online">—</strong></div></article>
+        <article class="admin-users-stat"><div class="admin-users-stat-icon">▣</div><div><span>Online lendo</span><strong id="stat-reading">—</strong></div></article>
+        <article class="admin-users-stat"><div class="admin-users-stat-icon">◷</div><div><span>Offline</span><strong id="stat-inactive">—</strong></div></article>
+      </section>
+
+      <section class="admin-users-card">
+        <div class="admin-users-card-header">
+          <div><h2>Atividade dos usuários</h2><p>O status online considera atividade registrada nos últimos 2 minutos.</p></div>
+          <button type="button" id="admin-refresh" class="monitor-refresh">Atualizar painel</button>
+        </div>
+        <div class="admin-users-table-wrapper">
+          <table class="admin-users-table monitor-table">
+            <thead><tr><th>Usuário</th><th>Status</th><th>Atividade atual</th><th>Última página</th><th>Última atividade</th></tr></thead>
+            <tbody id="admin-monitor-body"><tr><td colspan="5">Carregando…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <p class="monitor-privacy-note">As atividades são registradas para funcionamento e monitoramento da plataforma. A página exibida é a última atividade enviada pelo navegador; a página exata dentro do PDF ainda depende da integração do leitor.</p>
+
+      <section class="admin-users-card" style="margin-top:22px;padding:24px">
+        <div class="admin-users-card-header">
+          <div><h2>Solicitações de acesso administrativo</h2><p>Confira o nome e o e-mail de quem solicitou. Gere um token somente após analisar a solicitação.</p></div>
+          <button type="button" id="admin-request-refresh" class="monitor-refresh">Atualizar solicitações</button>
+        </div>
+        <p id="admin-request-status" role="status" aria-live="polite">Carregando solicitações…</p>
+        <div class="admin-users-table-wrapper"><table class="admin-users-table"><thead><tr><th>Nome</th><th>E-mail</th><th>Solicitado em</th><th>Status</th><th>Ação</th></tr></thead><tbody id="admin-request-list"><tr><td colspan="5">Carregando…</td></tr></tbody></table></div>
+      </section>
+
+      <section class="admin-users-card" style="margin-top:22px;padding:24px">
+        <div class="admin-users-card-header">
+          <div><h2>Tokens de autorização administrativa</h2><p>Gere códigos de uso único vinculados a uma solicitação pendente.</p></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:18px 0">
+          <label>Validade do token
+            <select id="admin-token-validity" style="display:block;padding:10px;border:1px solid var(--line);border-radius:8px;margin-top:6px">
+              <option value="1">1 hora</option><option value="24" selected>24 horas</option><option value="72">3 dias</option><option value="168">7 dias</option><option value="720">30 dias</option>
+            </select>
+          </label>
+          <button type="button" id="admin-token-generate" class="monitor-refresh" disabled title="Gere o token a partir de uma solicitação pendente">Gerar token</button>
+        </div>
+        <p id="admin-token-status" role="status" aria-live="polite">Validando acesso administrativo…</p>
+        <p id="admin-token-created" hidden style="padding:14px;background:#eaf2ff;border-radius:10px;font-weight:700;overflow-wrap:anywhere"></p>
+        <h3>Histórico de tokens</h3>
+        <div class="admin-users-table-wrapper"><table class="admin-users-table"><thead><tr><th>Gerado por</th><th>Criação</th><th>Expiração</th><th>Status</th><th>Ação</th></tr></thead><tbody id="admin-token-list"><tr><td colspan="5">Carregando…</td></tr></tbody></table></div>
+        <p class="monitor-privacy-note">O código completo é mostrado somente no momento da geração. O banco armazena apenas o hash; cada token pode ser utilizado uma única vez.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>© 2026 BiblioTech</span><span>Painel administrativo</span></footer>
+</body>
+</html>

@@ -1,0 +1,255 @@
+
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>BiblioTech | Início</title>
+
+    <link rel="stylesheet" href="site.css">
+
+    <script src="app.js" defer></script>
+
+    <!-- Proteção de navegação do Acervo -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-config.js"></script>
+    <script src="auth.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Aplica o modo escuro antes de renderizar o conteúdo da página. -->
+    <script>
+        try {
+            if (localStorage.getItem('bibliotech-dark') === 'true') {
+                document.body.classList.add('dark');
+            }
+        } catch (error) {
+            console.warn('Não foi possível carregar a preferência de tema.', error);
+        }
+    </script>
+
+    <!-- =====================================================
+         CABEÇALHO
+    ====================================================== -->
+
+    <header class="site-header">
+
+        <a class="brand" href="inicio.html">
+            <img src="img/logo_HD.png" alt="BiblioTech">
+            <span>BiblioTech</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Navegação principal">
+
+            <a
+                class="active"
+                href="inicio.html"
+                aria-current="page"
+            >
+                Início
+            </a>
+
+            <a href="livros.html">
+                Acervo
+            </a>
+
+            <a href="favoritos.html">
+                Favoritos
+            </a>
+
+             <a href="perfil.html">
+                Perfil
+            </a>
+
+            <a href="sobre.html">
+                Sobre
+            </a>
+
+            <a href="suporte.html">
+                Ajuda
+            </a>
+
+        </nav>
+
+        <div class="header-actions">
+
+            <a href="login.html">
+                Entrar
+            </a>
+
+            <a
+                class="button button-small"
+                href="cadastro.html"
+            >
+                Criar conta
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         CONTEÚDO PRINCIPAL
+    ====================================================== -->
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero page-shell">
+
+            <div>
+
+                <p class="eyebrow">
+                    Biblioteca escolar digital
+                </p>
+
+                <h1>
+                    Conhecimento para ir
+                    <em>mais longe.</em>
+                </h1>
+
+                <p class="lead">
+                    Encontre livros, guarde suas próximas leituras
+                    e transforme cada descoberta em aprendizado.
+                </p>
+
+                <div class="actions">
+
+                    <a
+                        class="button"
+                        href="livros.html"
+                    >
+                        Explorar acervo
+                    </a>
+
+                    <a
+                        class="text-link"
+                        href="sobre.html"
+                    >
+                        Conheça a BiblioTech
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGO / ELEMENTO VISUAL -->
+
+            <div class="hero-art">
+
+                <img
+                    src="img/logo_HD.png"
+                    alt="Logo BiblioTech"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RECURSOS
+        ================================================== -->
+
+        <section class="page-shell feature-section">
+
+            <p class="eyebrow">
+                Tudo em um lugar
+            </p>
+
+            <h2>
+                Uma biblioteca que acompanha seu ritmo
+            </h2>
+
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+
+                    <span aria-hidden="true">
+                        ⌕
+                    </span>
+
+                    <h3>
+                        Descubra
+                    </h3>
+
+                    <p>
+                        Pesquise por título, autor ou categoria
+                        no acervo.
+                    </p>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <span aria-hidden="true">
+                        ♡
+                    </span>
+
+                    <h3>
+                        Organize
+                    </h3>
+
+                    <p>
+                        Salve seus títulos preferidos
+                        para ler depois.
+                    </p>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <span aria-hidden="true">
+                        ☼
+                    </span>
+
+                    <h3>
+                        Personalize
+                    </h3>
+
+                    <p>
+                        Ajuste aparência e tamanho de texto
+                        para você.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         RODAPÉ
+    ====================================================== -->
+
+    <footer class="site-footer">
+
+        <span>
+            © 2026 BiblioTech
+        </span>
+
+        <span>
+            Priorizar o conhecimento é abrir caminhos.
+        </span>
+
+    </footer>
+
+
+    <script src="presenca.js" defer></script>
+
+</body>
+</html>
+

@@ -1,0 +1,12 @@
+<!doctype html><html lang="pt-BR"><head><meta http-equiv="refresh" content="0; url=inicio.html"><title>BiblioTech</title></head><body>
+
+    <!-- Aplica o modo escuro antes de renderizar o conteúdo da página. -->
+    <script>
+        try {
+            if (localStorage.getItem('bibliotech-dark') === 'true') {
+                document.body.classList.add('dark');
+            }
+        } catch (error) {
+            console.warn('Não foi possível carregar a preferência de tema.', error);
+        }
+    </script><a href="inicio.html">Abrir BiblioTech</a></body></html>
